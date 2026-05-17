@@ -1,0 +1,58 @@
+/* ============================================
+   Main Layout - Grid System
+   ============================================ */
+
+.main-content {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr var(--sidebar-width);
+    height: calc(100vh - 70px);
+    position: relative;
+    transition: grid-template-columns 0.3s ease;
+}
+
+.main-content.left-collapsed {
+    grid-template-columns: var(--sidebar-collapsed-width) 1fr var(--sidebar-width);
+}
+
+.main-content.right-collapsed {
+    grid-template-columns: var(--sidebar-width) 1fr var(--sidebar-collapsed-width);
+}
+
+.main-content.both-collapsed {
+    grid-template-columns: var(--sidebar-collapsed-width) 1fr var(--sidebar-collapsed-width);
+}
+
+/* Reports mode - hide right sidebar completely */
+.main-content.reports-mode {
+    grid-template-columns: var(--sidebar-width) 1fr 0;
+}
+
+.main-content.reports-mode.left-collapsed {
+    grid-template-columns: var(--sidebar-collapsed-width) 1fr 0;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    transform: translateX(400px);
+    background: var(--text-primary);
+    color: white;
+    padding: 14px 24px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Made with Bob */

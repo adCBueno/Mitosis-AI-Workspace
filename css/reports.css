@@ -1,0 +1,351 @@
+/* ============================================
+   Reports View - Dashboard & Analytics
+   ============================================ */
+
+.reports-view {
+    background: var(--bg-secondary);
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.reports-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.report-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.report-card.wide {
+    grid-column: span 2;
+}
+
+.report-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.metric-card {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.metric-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Risk Bars */
+.risk-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.risk-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.risk-bar-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.risk-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 8px 12px;
+    height: 40px;
+}
+
+.risk-bar-fill {
+    height: 24px;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.risk-bar-fill.danger {
+    background: linear-gradient(90deg, var(--danger), #FF8E8E);
+}
+
+.risk-bar-fill.warning {
+    background: linear-gradient(90deg, var(--warning), #FFB976);
+}
+
+.risk-bar-fill.success {
+    background: linear-gradient(90deg, var(--success), #7FE89A);
+}
+
+.risk-bar-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    min-width: 60px;
+}
+
+/* Agent Health Table */
+.agent-health-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.agent-health-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 2fr;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--border);
+}
+
+.agent-health-row.healthy {
+    border-left-color: var(--success);
+}
+
+.agent-health-row.aging {
+    border-left-color: var(--warning);
+}
+
+.agent-health-row.dying {
+    border-left-color: var(--danger);
+}
+
+.agent-health-row.newborn {
+    border-left-color: #4DABF7;
+}
+
+.agent-health-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.agent-health-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.agent-health-action {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.agent-health-action.critical {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* Pollution List */
+.pollution-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pollution-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.pollution-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.pollution-content {
+    flex: 1;
+}
+
+.pollution-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.pollution-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* System Report */
+.system-report {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.system-report p {
+    margin-bottom: 16px;
+}
+
+.system-report strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.system-report ul {
+    margin: 12px 0 16px 24px;
+    list-style: disc;
+}
+
+.system-report li {
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .report-card.wide {
+        grid-column: span 1;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .agent-health-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+/* Mitosis History */
+.mitosis-history-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mitosis-history-row {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    border-left: 4px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 2fr auto auto auto;
+    gap: 16px;
+    align-items: center;
+}
+
+.mitosis-history-row.warning {
+    border-left-color: var(--warning);
+}
+
+.mitosis-history-row.muted {
+    opacity: 0.6;
+    border-left-color: var(--text-tertiary);
+}
+
+.mitosis-history-row.success {
+    border-left-color: var(--success);
+}
+
+.mitosis-parent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.mitosis-arrow {
+    color: var(--text-tertiary);
+    font-weight: bold;
+}
+
+.mitosis-children {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.mitosis-reason {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.mitosis-time {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+}
+
+.mitosis-status {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.restore-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.restore-btn:hover {
+    background: var(--primary-dark);
+}
+
+.restored-label {
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Made with Bob */

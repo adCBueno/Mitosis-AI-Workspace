@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Mitosis - AI Agent Workspace Manager</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <link rel="stylesheet" href="css/cells.css">
+    <link rel="stylesheet" href="css/overview.css">
+    <link rel="stylesheet" href="css/reports.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Clean Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🧬</span>
+                <h1>Context Mitosis</h1>
+            </div>
+            
+            <!-- View Switcher -->
+            <div class="view-switcher">
+                <button class="view-btn active" data-view="focus">
+                    <span>🎯</span>
+                    <span>Focus View</span>
+                </button>
+                <button class="view-btn" data-view="overview">
+                    <span>🗺️</span>
+                    <span>Overview Map</span>
+                </button>
+                <button class="view-btn" data-view="reports">
+                    <span>📊</span>
+                    <span>Reports</span>
+                </button>
+            </div>
+            
+            <div class="header-metrics">
+                <div class="metric">
+                    <span class="metric-label">Health</span>
+                    <span class="metric-value" id="metric-health">0%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Stale</span>
+                    <span class="metric-value warning" id="metric-stale">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Errors</span>
+                    <span class="metric-value danger" id="metric-errors">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Mitosis</span>
+                    <span class="metric-value success" id="metric-mitosis">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+        <!-- Left Sidebar - Bob's Recommendations -->
+        <aside class="sidebar-left" id="sidebar-left">
+            <button class="panel-toggle left" id="toggle-left" title="Collapse panel">
+                <span>◀</span>
+            </button>
+            
+            <div class="sidebar-content">
+                <div class="bob-section">
+                    <div class="bob-header">
+                        <div class="bob-avatar">👨‍💻</div>
+                        <div>
+                            <h3>Bob's Analysis</h3>
+                            <p class="bob-subtitle">AI Engineering Assistant</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bob-recommendation" id="bob-recommendation">
+                        <div class="recommendation-status">
+                            <span class="status-dot"></span>
+                            <span>Analyzing contexts...</span>
+                        </div>
+                    </div>
+
+                    <div class="bob-insights" id="bob-insights">
+                        <!-- Dynamic insights will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="btn-trigger-mitosis">
+                        <span>🧬</span>
+                        <span>Split Agent</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-new-context">
+                        <span>➕</span>
+                        <span>New Agent</span>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-cleanup">
+                        <span>🧹</span>
+                        <span>Clean Up</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Collapsed Left Panel Tab -->
+        <div class="panel-tab left" id="tab-left" style="display: none;">
+            <button class="tab-button" title="Open Bob's Analysis">
+                <span>👨‍💻</span>
+                <span>Bob</span>
+            </button>
+        </div>
+
+        <!-- Center - Context Visualization (Focus View) -->
+        <section class="context-stage" id="focus-view">
+            <div class="stage-container" id="stage-container">
+                <!-- SVG for connection lines -->
+                <svg class="connections-svg" id="connections-svg"></svg>
+                
+                <!-- Main context cell (center) -->
+                <div class="context-cell main" id="main-cell">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Secondary cells (around main) -->
+                <div class="secondary-cells" id="secondary-cells">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Mitosis animation overlay -->
+                <div class="mitosis-overlay" id="mitosis-overlay">
+                    <div class="mitosis-animation">
+                        <div class="split-line"></div>
+                        <div class="mitosis-text">Splitting Agent...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Context selector -->
+            <div class="context-selector">
+                <button class="selector-btn" id="btn-prev">←</button>
+                <div class="selector-info">
+                    <span id="current-context-name">Select an agent</span>
+                    <span class="selector-count" id="context-count">1 of 6</span>
+                </div>
+                <button class="selector-btn" id="btn-next">→</button>
+            </div>
+        </section>
+
+        <!-- Center - Overview Map -->
+        <section class="overview-map" id="overview-view" style="display: none;">
+            <div class="overview-container" id="overview-container">
+                <!-- SVG for connection lines -->
+                <svg class="overview-connections" id="overview-connections"></svg>
+                
+                <!-- Context cells will be dynamically added here -->
+                <div class="overview-cells" id="overview-cells">
+                    <!-- Cells will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Floating Toolbar -->
+            <div class="floating-toolbar" id="floating-toolbar">
+                <button class="toolbar-btn" id="btn-zoom-out" title="Zoom Out">
+                    <span>−</span>
+                </button>
+                <div class="zoom-indicator" id="zoom-indicator">100%</div>
+                <button class="toolbar-btn" id="btn-zoom-in" title="Zoom In">
+                    <span>+</span>
+                </button>
+                <button class="toolbar-btn" id="btn-zoom-reset" title="Reset Zoom">
+                    <span>⊙</span>
+                </button>
+                <div class="toolbar-divider"></div>
+                <button class="toolbar-btn" id="btn-fit-view" title="Fit View">
+                    <span>🎯</span>
+                </button>
+                <button class="toolbar-btn" id="btn-auto-arrange" title="Auto Arrange Agents">
+                    <span>📐</span>
+                </button>
+                <button class="toolbar-btn" id="btn-new-context-toolbar" title="New Agent">
+                    <span>➕</span>
+                </button>
+                <button class="toolbar-btn" id="btn-connect-mode" title="Connect Agents">
+                    <span>🔗</span>
+                </button>
+                <div class="toolbar-divider"></div>
+                <button class="toolbar-btn" id="btn-cell-view-toggle" title="Toggle Cell View">
+                    <span id="cell-view-icon">📋</span>
+                </button>
+                <button class="toolbar-btn" id="btn-toggle-panels" title="Toggle Panels">
+                    <span id="panels-icon">⬌</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Reports View -->
+        <section class="reports-view" id="reports-view" style="display: none;">
+            <div class="reports-container">
+                <div class="reports-grid">
+                    <!-- Development Time Saved -->
+                    <div class="report-card">
+                        <h3>⏱️ Development Time Saved</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-number">180h</div>
+                                <div class="metric-label">Debugging time avoided</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-number">7</div>
+                                <div class="metric-label">Context refresh cycles reduced</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-number">12</div>
+                                <div class="metric-label">Duplicate explanations avoided</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-number">24</div>
+                                <div class="metric-label">Reusable decisions captured</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bug Risk Monitor -->
+                    <div class="report-card">
+                        <h3>🚨 Bug Risk Monitor</h3>
+                        <div class="risk-bars">
+                            <div class="risk-bar-item">
+                                <div class="risk-bar-label">AI-generated bug risk</div>
+                                <div class="risk-bar-container">
+                                    <div class="risk-bar-fill danger" style="width: 75%"></div>
+                                    <span class="risk-bar-value">High</span>
+                                </div>
+                            </div>
+                            <div class="risk-bar-item">
+                                <div class="risk-bar-label">Stale dependency risk</div>
+                                <div class="risk-bar-container">
+                                    <div class="risk-bar-fill warning" style="width: 45%"></div>
+                                    <span class="risk-bar-value">Medium</span>
+                                </div>
+                            </div>
+                            <div class="risk-bar-item">
+                                <div class="risk-bar-label">Conflicting decision risk</div>
+                                <div class="risk-bar-container">
+                                    <div class="risk-bar-fill danger" style="width: 85%"></div>
+                                    <span class="risk-bar-value">Critical</span>
+                                </div>
+                            </div>
+                            <div class="risk-bar-item">
+                                <div class="risk-bar-label">Test failure risk</div>
+                                <div class="risk-bar-container">
+                                    <div class="risk-bar-fill warning" style="width: 35%"></div>
+                                    <span class="risk-bar-value">Low</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Health Breakdown -->
+                    <div class="report-card wide">
+                        <h3>🤖 Agent Health Breakdown</h3>
+                        <div class="agent-health-table" id="agent-health-table">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Context Pollution Sources -->
+                    <div class="report-card">
+                        <h3>⚠️ Context Pollution Sources</h3>
+                        <div class="pollution-list">
+                            <div class="pollution-item">
+                                <div class="pollution-icon">💬</div>
+                                <div class="pollution-content">
+                                    <div class="pollution-title">Long conversations</div>
+                                    <div class="pollution-desc">156 messages in Legacy Refactor Agent</div>
+                                </div>
+                            </div>
+                            <div class="pollution-item">
+                                <div class="pollution-icon">📅</div>
+                                <div class="pollution-content">
+                                    <div class="pollution-title">Outdated assumptions</div>
+                                    <div class="pollution-desc">3 stale facts in Database Schema Agent</div>
+                                </div>
+                            </div>
+                            <div class="pollution-item">
+                                <div class="pollution-icon">🔄</div>
+                                <div class="pollution-content">
+                                    <div class="pollution-title">Repeated failed fixes</div>
+                                    <div class="pollution-desc">6 test failures in Legacy Refactor Agent</div>
+                                </div>
+                            </div>
+                            <div class="pollution-item">
+                                <div class="pollution-icon">🔀</div>
+                                <div class="pollution-content">
+                                    <div class="pollution-title">Contradictory decisions</div>
+                                    <div class="pollution-desc">8 conflicting auth approaches</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mitosis History -->
+                    <div class="report-card wide">
+                        <h3>🧬 Mitosis History</h3>
+                        <div class="mitosis-history-table" id="mitosis-history-table">
+                            <div class="empty-state">No mitosis events yet. Split an unhealthy agent to see history.</div>
+                        </div>
+                    </div>
+
+                    <!-- Bob's System Report -->
+                    <div class="report-card wide">
+                        <h3>👨‍💻 Bob's System Report</h3>
+                        <div class="system-report">
+                            <p><strong>Executive Summary:</strong></p>
+                            <p>Bob detected that the <strong>Legacy Refactor Agent</strong> is consuming excessive debugging time because its conversation contains old assumptions, failed fixes, and conflicting decisions. The agent has accumulated 12 errors over 24 hours with 156 messages, creating severe context pollution.</p>
+                            <p><strong>Impact Analysis:</strong></p>
+                            <ul>
+                                <li>Estimated 18 hours of debugging time wasted on repeated explanations</li>
+                                <li>7 context refresh cycles where the engineer had to re-explain the same requirements</li>
+                                <li>8 conflicting implementation approaches discussed without clear resolution</li>
+                                <li>AI-generated code quality degraded due to polluted context memory</li>
+                            </ul>
+                            <p><strong>Recommended Action:</strong></p>
+                            <p>Splitting the Legacy Refactor Agent into <strong>Auth Service Agent</strong> and <strong>API Gateway Agent</strong> will reduce context pollution and help the team continue development with cleaner, specialized agents. Each new agent will have focused conversations, clean context memory, and clear decision history.</p>
+                            <p><strong>Expected Outcome:</strong></p>
+                            <p>After mitosis, development velocity will increase by eliminating context confusion, reducing debugging cycles, and preserving reusable decisions in clean agent contexts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar - Context Details -->
+        <aside class="sidebar-right" id="sidebar-right">
+            <button class="panel-toggle right" id="toggle-right" title="Collapse panel">
+                <span>▶</span>
+            </button>
+            
+            <div class="sidebar-content">
+                <div class="details-header">
+                    <h3 id="details-title">Legacy Refactor Agent</h3>
+                </div>
+
+                <div class="details-content" id="details-content">
+                    <div class="detail-section">
+                        <h4>Health Status</h4>
+                        <div class="health-indicator">
+                            <div class="health-bar">
+                                <div class="health-fill" id="detail-health-fill" style="width: 25%"></div>
+                            </div>
+                            <span class="health-value" id="detail-health-value">25%</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Agent Info</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Status</span>
+                                <span class="info-value" id="detail-status">dying</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Age</span>
+                                <span class="info-value" id="detail-age">240h</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Errors</span>
+                                <span class="info-value" id="detail-errors">12</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Messages</span>
+                                <span class="info-value" id="detail-conversation-count">156</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Task Focus</h4>
+                        <p class="focus-text" id="detail-focus">Refactoring deprecated modules with circular dependencies</p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Agent Conversation</h4>
+                        <div class="conversation-preview" id="detail-conversation">
+                            <div class="conversation-message msg-engineer">
+                                <div class="msg-role">👤 Engineer</div>
+                                <div class="msg-text">The auth flow still fails after the refactor</div>
+                            </div>
+                            <div class="conversation-message msg-agent">
+                                <div class="msg-role">🤖 Agent</div>
+                                <div class="msg-text">I'll reuse the old token middleware from the legacy code.</div>
+                            </div>
+                            <div class="conversation-message msg-test">
+                                <div class="msg-role">🧪 Test Result</div>
+                                <div class="msg-text">❌ JWT refresh test failing in 6 cases</div>
+                            </div>
+                            <div class="conversation-message msg-engineer">
+                                <div class="msg-role">👤 Engineer</div>
+                                <div class="msg-text">Try using the new OAuth2 library instead</div>
+                            </div>
+                            <div class="conversation-message msg-agent">
+                                <div class="msg-role">🤖 Agent</div>
+                                <div class="msg-text">Switching to passport.js for OAuth2. Keeping old session logic.</div>
+                            </div>
+                            <div class="conversation-message msg-test">
+                                <div class="msg-role">🧪 Test Result</div>
+                                <div class="msg-text">❌ Session conflicts with new OAuth flow</div>
+                            </div>
+                            <div class="conversation-message msg-engineer">
+                                <div class="msg-role">👤 Engineer</div>
+                                <div class="msg-text">What about the API gateway pattern?</div>
+                            </div>
+                            <div class="conversation-message msg-agent">
+                                <div class="msg-role">🤖 Agent</div>
+                                <div class="msg-text">Yes, implement gateway for routing. I'll add it to this context.</div>
+                            </div>
+                            <div class="conversation-message msg-bob">
+                                <div class="msg-role">👨‍💻 Bob</div>
+                                <div class="msg-text">🚨 URGENT: This agent context is severely polluted. Contains 8 conflicting auth approaches and mixing gateway concerns. Split into Auth Service Agent and API Gateway Agent immediately.</div>
+                            </div>
+                            <div class="conversation-message msg-decision">
+                                <div class="msg-role">✓ Decision</div>
+                                <div class="msg-text">Separate token refresh from request routing</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section" id="risks-section">
+                        <h4>Detected Risks</h4>
+                        <ul class="risk-list" id="detail-risks">
+                            <li>Agent context severely overloaded with contradictory decisions</li>
+                            <li>Conversation contains 8 conflicting implementation approaches</li>
+                            <li>Too many error patterns accumulated in context memory</li>
+                            <li>Agent performance degraded - responses becoming inconsistent</li>
+                            <li>Context pollution from mixing auth and gateway concerns</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Context Memory</h4>
+                        <div class="context-memory">
+                            <div class="memory-section">
+                                <div class="memory-label">Assumptions</div>
+                                <div id="detail-assumptions">
+                                    <div class="memory-item">• Legacy code uses callbacks</div>
+                                    <div class="memory-item">• No TypeScript</div>
+                                    <div class="memory-item">• Express 3.x</div>
+                                </div>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-label">Decisions</div>
+                                <div id="detail-decisions">
+                                    <div class="memory-item">• Migrate to async/await</div>
+                                    <div class="memory-item">• Split monolith</div>
+                                    <div class="memory-item">• Rewrite auth layer</div>
+                                    <div class="memory-item">• Extract gateway logic</div>
+                                    <div class="memory-item">• Keep database layer</div>
+                                </div>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-label">Constraints</div>
+                                <div id="detail-constraints">
+                                    <div class="memory-item">• Cannot break existing API contracts</div>
+                                    <div class="memory-item">• Must maintain session compatibility</div>
+                                </div>
+                            </div>
+                            <div class="memory-section" id="stale-facts-section" style="display: block;">
+                                <div class="memory-label">Stale Facts</div>
+                                <div id="detail-stale-facts">
+                                    <div class="memory-item stale">• Planned to keep monolithic structure (rejected)</div>
+                                    <div class="memory-item stale">• Considered rewriting everything (too risky)</div>
+                                    <div class="memory-item stale">• Thought about using microservices framework (decided against)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Bob's Recommendation</h4>
+                        <div class="recommendation-box" id="detail-recommendation">
+                            URGENT: This agent must split immediately. Conversation is too polluted to be productive. Split into Auth Service Agent and API Gateway Agent.
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Files Involved</h4>
+                        <div class="file-list" id="detail-file-list">
+                            <div class="file-item">old-api.js</div>
+                            <div class="file-item">utils-v1.js</div>
+                            <div class="file-item">deprecated/auth.js</div>
+                            <div class="file-item">legacy-db.js</div>
+                            <div class="file-item">old-routes.js</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Collapsed Right Panel Tab -->
+        <div class="panel-tab right" id="tab-right" style="display: none;">
+            <button class="tab-button" title="Open Details">
+                <span>📋</span>
+                <span>Details</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JavaScript Files - Load in dependency order -->
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/panels.js"></script>
+    <script src="js/connections.js"></script>
+    <script src="js/focusView.js"></script>
+    <script src="js/overviewMap.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/mitosis.js"></script>
+    <script src="js/bobAnalysis.js"></script>
+    <script src="js/actions.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
